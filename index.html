@@ -62,7 +62,7 @@
                 <!-- Form Login -->
                 <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">ID Petugas</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ID Petugas / Admin</label>
                         <div class="relative">
                             <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
                             <input type="text" id="login-id" required placeholder="Masukkan ID Anda" class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
@@ -85,7 +85,7 @@
                 <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3 hidden">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">ID Petugas Baru</label>
-                        <input type="text" id="reg-id" required placeholder="Masukkan ID Baru Anda" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600">
+                        <input type="text" id="reg-id" required placeholder="NIP/NIPPPK" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-600">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap</label>
@@ -158,7 +158,7 @@
                     </button>
                     <button onclick="switchAdminTab('petugas')" id="tab-admin-petugas" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 transition"><i data-lucide="users" class="w-4 h-4"></i> <span id="tab-petugas-label">Data 0 (mengikuti akun terdaftar) petugas</span></button>
                     <button onclick="switchAdminTab('puasa')" id="tab-admin-puasa" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 transition"><i data-lucide="moon" class="w-4 h-4"></i> Hari Khusus Bulan Puasa</button>
-                    <button onclick="switchAdminTab('zona')" id="tab-admin-zona" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 transition"><i data-lucide="map-pin" class="w-4 h-4"></i> Batas Zona</button>
+                    <button onclick="switchAdminTab('zona')" id="tab-admin-zona" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-1.5 transition"><i data-lucide="map-pin" class="w-4 h-4"></i>Batas  Zona</button>
                 </div>
 
                 <!-- Tab Admin: Jadwal Petugas -->
@@ -186,8 +186,8 @@
                 <div id="admin-panel-rekapan" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
                         <div>
-                            <h3 class="font-bold text-sm text-slate-800">Absen Rekapan Loket Kesejahteraan Rakyat</h3>
-                            <p class="text-[11px] text-slate-500">Kode: <b class="text-emerald-600">M</b>=Masuk (Hijau), <b class="text-orange-500">CT/DL</b>=Cuti/Dinas Luar (Oren), <b class="text-red-600">A</b>=Tidak Masuk (Merah), <b class="text-rose-700">LZ (Luar Zona)</b>=Melanggar Zona Batas</p>
+                            <h3 class="font-bold text-sm text-slate-800">Absen Rekapan Petugas Loket Kesejahteraan Rakyat</h3>
+                            <p class="text-[11px] text-slate-500">Kode: <b class="text-emerald-600">M</b>=Masuk (Hijau), <b class="text-orange-500">CT/DL</b>=Cuti/Dinas Luar (Oren), <b class="text-red-600">A</b>=Tidak Masuk (Merah), <b class="text-rose-700">M (Luar Zona)</b>=Melanggar Batas Zona</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <input type="text" id="rekapan-search-input" oninput="renderAdminRekapan()" placeholder="Cari nama petugas..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
@@ -276,19 +276,19 @@
                     </div>
                 </div>
 
-                <!-- Tab Admin: Zona Batas (Google Maps) -->
+                <!-- Tab Admin: Batas Zona (Google Maps) -->
                 <div id="admin-panel-zona" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
                         <div>
                             <h3 class="font-bold text-sm text-slate-800">Batas Zona Check-In / Check-Out (Google Maps)</h3>
-                            <p class="text-[11px] text-slate-500">Tentukan titik koordinat dan radius zona batas presensi petugas (contoh: Kantor Sekretariat Daerah Kabupaten Kutai Timur).</p>
+                            <p class="text-[11px] text-slate-500">Tentukan titik koordinat dan radius batas zona presensi petugas (contoh: Kantor Sekretariat Daerah Kabupaten Kutai Timur).</p>
                         </div>
                         <span id="zona-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Aktif</span>
                     </div>
                     <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
                         <div class="space-y-3">
                             <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Nama Lokasi / Zona Batas</label>
+                                <label class="block font-semibold text-slate-700 mb-1">Nama Lokasi / Batas Zona</label>
                                 <input type="text" id="zone-name-input" placeholder="Contoh: Kantor Sekretariat Daerah Kabupaten Kutai Timur" class="w-full px-3 py-2 border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -310,11 +310,11 @@
                                 <label for="zone-enabled-input" class="font-semibold text-slate-700">Aktifkan Pembatasan Zona Check-In / Out</label>
                             </div>
                             <div class="flex flex-wrap gap-2 pt-2">
-                                <button onclick="saveZoneSettings()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl font-bold transition">Simpan Zona Batas</button>
+                                <button onclick="saveZoneSettings()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl font-bold transition">Simpan Batas Zona</button>
                                 <button onclick="useAdminCurrentLocationForZone()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-bold transition">Gunakan Lokasi Saya</button>
                             </div>
                             <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-                                <b>Catatan:</b> Jika petugas melakukan check-in / check-out di luar zona batas yang ditentukan, sistem akan mencatat lokasi pelanggaran dan memberikan tanda keterangan pada <b>Absen Rekapan</b> yang dapat dilihat oleh admin maupun petugas lain.
+                                <b>Catatan:</b> Jika petugas melakukan check-in / check-out di luar batas zona yang ditentukan, sistem akan mencatat lokasi pelanggaran dan memberikan tanda keterangan pada <b>Absen Rekapan</b> yang dapat dilihat oleh admin maupun petugas lain.
                             </div>
                         </div>
                         <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px] flex flex-col">
@@ -423,8 +423,8 @@
                 <div id="petugas-panel-rekapan" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
                         <div>
-                            <h3 class="font-bold text-sm text-slate-800">Absen Rekapan Loket Kesejahteraan Rakyat</h3>
-                            <p class="text-[11px] text-slate-500">Mode Hanya Lihat. Kode: <b class="text-emerald-600">M</b>=Masuk (Hijau), <b class="text-orange-500">CT/DL</b>=Cuti/Dinas Luar (Oren), <b class="text-red-600">A</b>=Tidak Masuk (Merah), <b class="text-rose-700">M (Luar Zona)</b>=Melanggar Zona Batas</p>
+                            <h3 class="font-bold text-sm text-slate-800">Absen Rekapan Petugas Loket Kesejahteraan Rakyat</h3>
+                            <p class="text-[11px] text-slate-500">Mode Hanya Lihat. Kode: <b class="text-emerald-600">M</b>=Masuk (Hijau), <b class="text-orange-500">CT/DL</b>=Cuti/Dinas Luar (Oren), <b class="text-red-600">A</b>=Tidak Masuk (Merah), <b class="text-rose-700">LZ (Luar Zona)</b>=Melanggar Batas Zona</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <input type="text" id="peserta-rekapan-search" oninput="renderPetugasRekapan()" placeholder="Cari nama petugas..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500">
@@ -530,8 +530,12 @@
 
     <script>
         // ==================== TEMPEL URL WEB APP APPS SCRIPT ANDA DI SINI ====================
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxIPpwAr0A4BIbdmmJvgoh4LJQn_k2IJ2BsNL6pV448zBbFw6BHisBPgv6-MzD2rjf6-Q/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwl_IGTEJMNW6ySFb57wviCmSDVZrBR6uOIwXF-lrGLIOiqaFK374hOLQMg6kbTzs4-DA/exec";
         // =====================================================================================
+
+        // ==================== KUNCI PENYIMPANAN SESI & TIMER BERJALAN ====================
+        const SESSION_USER_KEY = 'loket_kesra_active_user';
+        const ACTIVE_TIMERS_STORAGE_KEY = 'loket_kesra_active_timers';
 
         // ==================== KONSTANTA & DATA REFERENSI ====================
         const MONTH_NAMES = [
@@ -597,11 +601,11 @@
             { num: 2, time: '09.45 - 11.00 WITA' }
         ];
 
-        // Default Zona Batas: Kantor Sekretariat Daerah Kabupaten Kutai Timur
+        // Default Batas Zona: Kantor Sekretariat Daerah Kabupaten Kutai Timur
         const DEFAULT_ZONE = {
             name: 'Kantor Sekretariat Daerah Kabupaten Kutai Timur',
-            lat: 0.5067,
-            lng: 117.5628,
+            lat: 0.5257056,
+            lng: 117.6083304,
             radius: 150,
             enabled: true
         };
@@ -620,6 +624,7 @@
             puasaMode: false,
             zoneSettings: { ...DEFAULT_ZONE },
             violations: {},
+            activeTimers: {},
             googleSheetUrl: GOOGLE_SCRIPT_URL
         };
         let currentUser = null;
@@ -641,6 +646,56 @@
         let petugasUserMarker = null;
         let petugasDistanceLine = null;
         let appPermissionsRequested = false;
+
+        // Helper penyimpanan timer berjalan agar bertahan saat refresh & logout
+        function loadLocalActiveTimers() {
+            try {
+                const raw = localStorage.getItem(ACTIVE_TIMERS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveLocalActiveTimers(timersObj) {
+            try {
+                localStorage.setItem(ACTIVE_TIMERS_STORAGE_KEY, JSON.stringify(timersObj || {}));
+            } catch (e) {}
+        }
+
+        function formatSecondsHHMMSS(s) {
+            const safe = Math.max(0, Math.floor(s));
+            return `${String(Math.floor(safe/3600)).padStart(2,'0')}:${String(Math.floor((safe%3600)/60)).padStart(2,'0')}:${String(safe%60).padStart(2,'0')}`;
+        }
+
+        function saveActiveUserSession(user) {
+            try {
+                if (user) {
+                    sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(user));
+                } else {
+                    sessionStorage.removeItem(SESSION_USER_KEY);
+                }
+            } catch (e) {}
+        }
+
+        function loadActiveUserSession() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_USER_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function clearLoginInputs() {
+            const idEl = document.getElementById('login-id');
+            const passEl = document.getElementById('login-password');
+            if (idEl) idEl.value = '';
+            if (passEl) {
+                passEl.value = '';
+                passEl.type = 'password';
+            }
+        }
 
         // Helper mendapatkan label bulan dan tahun dari monthKey (mis. "2027-01")
         function formatMonthYearLabel(monthKey) {
@@ -740,12 +795,15 @@
             const el = document.getElementById('live-clock');
             if (el) el.textContent = now.toLocaleTimeString('id-ID', { hour12: false }) + ' WITA';
             if (currentUser && currentUser.role === 'petugas' && !timerInterval) {
-                updateCheckInButtonLock();
+                const activeTimer = getActiveTimerForUser(currentUser.id);
+                if (!activeTimer) {
+                    updateCheckInButtonLock();
+                }
             }
         }
         setInterval(updateClock, 1000);
 
-        // ==================== GEOLOKASI & ZONA BATAS (GOOGLE MAPS INTERAKTIF) ====================
+        // ==================== GEOLOKASI & BATAS ZONA (GOOGLE MAPS INTERAKTIF) ====================
         function createColoredPinIcon(colorHex, labelText = '') {
             return L.divIcon({
                 className: 'custom-map-pin',
@@ -800,13 +858,13 @@
             if (adminZoneMarker) adminZoneMapInstance.removeLayer(adminZoneMarker);
             if (adminZoneCircle) adminZoneMapInstance.removeLayer(adminZoneCircle);
 
-            // Marker Hijau untuk Titik Zona Batas Admin
+            // Marker Hijau untuk Titik Batas Zona Admin
             adminZoneMarker = L.marker([lat, lng], {
-                icon: createColoredPinIcon('#10b981', 'Zona Batas')
+                icon: createColoredPinIcon('#10b981', 'Batas Zona')
             }).addTo(adminZoneMapInstance)
-              .bindPopup(`<b>${zoneName || 'Zona Batas'}</b><br>Lat: ${lat}, Lng: ${lng}<br>Radius: ${radius} meter`);
+              .bindPopup(`<b>${zoneName || 'Batas Zona'}</b><br>Lat: ${lat}, Lng: ${lng}<br>Radius: ${radius} meter`);
 
-            // Lingkaran Radius Zona Batas
+            // Lingkaran Radius Batas Zona
             adminZoneCircle = L.circle([lat, lng], {
                 color: '#059669',
                 fillColor: '#10b981',
@@ -841,13 +899,13 @@
             if (petugasUserMarker) petugasMapInstance.removeLayer(petugasUserMarker);
             if (petugasDistanceLine) petugasMapInstance.removeLayer(petugasDistanceLine);
 
-            // Marker Hijau untuk Zona Batas yang ditandai Admin
+            // Marker Hijau untuk Batas Zona yang ditandai Admin
             petugasZoneMarker = L.marker([zone.lat, zone.lng], {
                 icon: createColoredPinIcon('#10b981', 'Zona')
             }).addTo(petugasMapInstance)
-              .bindPopup(`<b>Zona Batas: ${zone.name}</b><br>Radius: ${zone.radius} meter`);
+              .bindPopup(`<b>Batas Zona: ${zone.name}</b><br>Radius: ${zone.radius} meter`);
 
-            // Lingkaran Radius Zona Batas
+            // Lingkaran Radius Batas Zona
             petugasZoneCircle = L.circle([zone.lat, zone.lng], {
                 color: '#059669',
                 fillColor: '#10b981',
@@ -916,7 +974,7 @@
             db.zoneSettings = { name, lat, lng, radius, enabled };
             saveDB();
             renderAdminZonePanel();
-            showToast('Pengaturan zona batas berhasil disimpan!');
+            showToast('Pengaturan batas zona berhasil disimpan!');
         }
 
         function useAdminCurrentLocationForZone() {
@@ -932,7 +990,7 @@
                 document.getElementById('zone-lat-input').value = lat.toFixed(6);
                 document.getElementById('zone-lng-input').value = lng.toFixed(6);
                 updateAdminZoneMap(lat, lng, radius, name);
-                showToast('Koordinat lokasi Anda berhasil dimuat. Klik Simpan Zona Batas.');
+                showToast('Koordinat lokasi Anda berhasil dimuat. Klik Simpan Batas zona.');
             }, () => {
                 showToast('Gagal mengakses lokasi GPS. Pastikan izin lokasi diaktifkan.', 'error');
             }, { enableHighAccuracy: true, timeout: 10000 });
@@ -988,7 +1046,7 @@
         }
 
         function initDB() {
-            // Menggunakan Google Sheets sebagai database dan external storage (tanpa localStorage)
+            // Menggunakan Google Sheets sebagai database dan external storage
             db.users = [];
             db.schedules = {};
             db.logs = [];
@@ -1001,14 +1059,22 @@
             db.puasaMode = false;
             db.zoneSettings = { ...DEFAULT_ZONE };
             db.violations = {};
+            db.activeTimers = loadLocalActiveTimers();
             db.googleSheetUrl = GOOGLE_SCRIPT_URL;
+
+            updatePetugasCountLabels();
+            updatePuasaUI();
+            populateMonthSelects();
+
+            // Pulihkan sesi login jika terjadi refresh halaman
+            const savedUser = loadActiveUserSession();
+            if (savedUser && savedUser.id) {
+                enterAppView(savedUser);
+            }
 
             if (GOOGLE_SCRIPT_URL) {
                 syncFromGoogleSheets();
             }
-            updatePetugasCountLabels();
-            updatePuasaUI();
-            populateMonthSelects();
         }
 
         async function syncToGoogleSheets(notify = true) {
@@ -1032,9 +1098,12 @@
                 const res = await fetch(GOOGLE_SCRIPT_URL + '?action=getAll');
                 const remote = await res.json();
                 if (remote && Array.isArray(remote.users)) {
-                    db = { ...db, ...remote, googleSheetUrl: GOOGLE_SCRIPT_URL };
+                    const localTimers = loadLocalActiveTimers();
+                    const mergedTimers = { ...(remote.activeTimers || {}), ...localTimers };
+                    db = { ...db, ...remote, activeTimers: mergedTimers, googleSheetUrl: GOOGLE_SCRIPT_URL };
                     if (!db.zoneSettings) db.zoneSettings = { ...DEFAULT_ZONE };
                     if (!db.violations) db.violations = {};
+                    saveLocalActiveTimers(db.activeTimers);
                     updatePetugasCountLabels();
                     updatePuasaUI();
                     if (currentUser && currentUser.role === 'admin') {
@@ -1201,18 +1270,13 @@
                 : 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-500 hover:text-slate-700 transition';
         }
 
-        function handleLogin(e) {
-            e.preventDefault();
-            requestAppPermissions();
-            const id = document.getElementById('login-id').value.trim();
-            const pass = document.getElementById('login-password').value;
-            const user = db.users.find(u => u.id === id && u.password === pass);
-            if (!user) { showToast('ID atau password salah!', 'error'); return; }
+        function enterAppView(user) {
             currentUser = user;
+            saveActiveUserSession(user);
             document.getElementById('auth-view').classList.add('hidden');
             document.getElementById('app-view').classList.remove('hidden');
             document.getElementById('nav-user-name').textContent = user.name;
-            document.getElementById('nav-user-role').textContent = user.role === 'admin' ? 'Administrator Loket Kesejahteraan Rakyat' : user.group;
+            document.getElementById('nav-user-role').textContent = user.role === 'admin' ? 'Administrator Kesejahteraan Rakyat' : user.group;
             updateClock();
             if (user.role === 'admin') {
                 document.getElementById('admin-view').classList.remove('hidden');
@@ -1230,6 +1294,16 @@
                 initPetugasView();
             }
             lucide.createIcons();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            requestAppPermissions();
+            const id = document.getElementById('login-id').value.trim();
+            const pass = document.getElementById('login-password').value;
+            const user = db.users.find(u => u.id === id && u.password === pass);
+            if (!user) { showToast('ID atau password salah!', 'error'); return; }
+            enterAppView(user);
         }
 
         // Unlimited akun petugas
@@ -1252,13 +1326,17 @@
         }
 
         function logout() {
+            // Hentikan interval tampilan saja; data waktu berjalan tetap tersimpan di localStorage & Google Sheets
             if (timerInterval) {
                 clearInterval(timerInterval);
                 timerInterval = null;
             }
             currentUser = null;
+            saveActiveUserSession(null);
+            clearLoginInputs();
             document.getElementById('app-view').classList.add('hidden');
             document.getElementById('auth-view').classList.remove('hidden');
+            switchAuthMode('login');
         }
 
         // ==================== GENERATOR JADWAL PETUGAS ====================
@@ -1568,7 +1646,7 @@
                 </style></head>
                 <body>
                     <div style="text-align:center;margin-bottom:12px;">
-                        <h2 style="margin:0;text-align:center;font-weight:bold;color:#065f46;font-size:15px;">Absen Rekapan Loket Kesejahteraan Rakyat-Kabupaten Kutai Timur-${weekLabel} — Bulan ${monthLabel}</h2>
+                        <h2 style="margin:0;text-align:center;font-weight:bold;color:#065f46;font-size:15px;">Absen Rekapan Petugas Loket Kesejahteraan Rakyat-Kabupaten Kutai Timur-${weekLabel} — Bulan ${monthLabel}</h2>
                     </div>
                     ${tableHtml}
                     <p style="font-size:10px;margin-top:10px;">
@@ -1576,7 +1654,7 @@
                         <span style="background:#10b981;color:#ffffff;padding:2px 6px;font-weight:bold;">M</span> = Masuk (Hijau) |
                         <span style="background:#fb923c;color:#ffffff;padding:2px 6px;font-weight:bold;">CT/DL</span> = Cuti / Dinas Luar (Oren) |
                         <span style="background:#ef4444;color:#ffffff;padding:2px 6px;font-weight:bold;">A</span> = Tidak Masuk (Merah) |
-                        <span style="background:#be123c;color:#ffffff;padding:2px 6px;font-weight:bold;">M (Luar Zona)</span> = Melanggar Zona Batas
+                        <span style="background:#be123c;color:#ffffff;padding:2px 6px;font-weight:bold;">M (Luar Zona)</span> = Melanggar Batas Zona
                     </p>
                 </body></html>`;
             const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
@@ -1592,14 +1670,14 @@
             const { weekLabel, monthLabel } = getRekapanPeriodText();
             const tableHtml = buildExportTableHTML();
             const win = window.open('', '_blank');
-            win.document.write(`<html><head><title>Absen Rekapan Loket Kesejahteraan Rakyat</title><style>
+            win.document.write(`<html><head><title>Absen Rekapan Petugas Loket Kesejahteraan Rakyat</title><style>
                 body{font-family:Inter,Arial,sans-serif;font-size:10px;color:#1e293b;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
                 .pdf-header{text-align:center;width:100%;margin:0 auto 14px auto;}
                 .pdf-header h2{margin:0;text-align:center;font-size:14px;font-weight:800;color:#065f46;}
                 @media print{@page{size:landscape;margin:12mm;} body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
             </style></head><body>
                 <div class="pdf-header">
-                    <h2>Absen Rekapan Loket Kesejahteraan Rakyat-Kabupaten Kutai Timur-${weekLabel} — Bulan ${monthLabel}</h2>
+                    <h2>Absen Rekapan Petugas Loket Kesejahteraan Rakyat-Kabupaten Kutai Timur-${weekLabel} — Bulan ${monthLabel}</h2>
                 </div>
                 ${tableHtml}
                 <p style="margin-top:10px;font-size:10px;">
@@ -1607,7 +1685,7 @@
                     <span style="background:#10b981;color:#ffffff;padding:2px 6px;font-weight:bold;">M</span> = Masuk (Hijau) |
                     <span style="background:#fb923c;color:#ffffff;padding:2px 6px;font-weight:bold;">CT/DL</span> = Cuti / Dinas Luar (Oren) |
                     <span style="background:#ef4444;color:#ffffff;padding:2px 6px;font-weight:bold;">A</span> = Tidak Masuk (Merah) |
-                    <span style="background:#be123c;color:#ffffff;padding:2px 6px;font-weight:bold;">M (Luar Zona)</span> = Melanggar Zona Batas
+                    <span style="background:#be123c;color:#ffffff;padding:2px 6px;font-weight:bold;">M (Luar Zona)</span> = Melanggar Batas Zona
                 </p>
             </body></html>`);
             win.document.close();
@@ -1837,6 +1915,79 @@
         }
 
         // ==================== VIEW & TAB PETUGAS ====================
+        function getActiveTimerForUser(userId) {
+            if (!userId) return null;
+            const localTimers = loadLocalActiveTimers();
+            const timerData = (db.activeTimers && db.activeTimers[userId]) || localTimers[userId] || null;
+            if (!timerData || !timerData.endTime) return null;
+            return timerData;
+        }
+
+        function setActiveTimerForUser(userId, timerData) {
+            if (!db.activeTimers) db.activeTimers = {};
+            const localTimers = loadLocalActiveTimers();
+            if (timerData) {
+                db.activeTimers[userId] = timerData;
+                localTimers[userId] = timerData;
+            } else {
+                delete db.activeTimers[userId];
+                delete localTimers[userId];
+            }
+            saveLocalActiveTimers(localTimers);
+        }
+
+        function runActiveTimerUI(timerData) {
+            const alertThreshold = 120;
+            activeScheduleDate = timerData.scheduleDate || activeScheduleDate || new Date().toISOString().slice(0, 10);
+
+            const inBtn = document.getElementById('btn-checkin');
+            const outBtn = document.getElementById('btn-checkout');
+            const badge = document.getElementById('session-status-badge');
+            const display = document.getElementById('session-timer-display');
+            const info = document.getElementById('checkin-lock-info');
+
+            inBtn.disabled = true;
+            inBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            if (info) info.textContent = `Sesi tanggal ${activeScheduleDate} sedang berlangsung.`;
+
+            const tick = () => {
+                const remainingSec = Math.ceil((timerData.endTime - Date.now()) / 1000);
+                if (display) display.textContent = formatSecondsHHMMSS(Math.max(0, remainingSec));
+
+                if (remainingSec > 0) {
+                    outBtn.disabled = true;
+                    outBtn.className = 'w-full bg-slate-200 text-slate-400 py-3 rounded-xl font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
+                    outBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i> CHECK-OUT TERKUNCI`;
+                    badge.textContent = 'Sedang Bertugas';
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 animate-pulse-soft';
+                    if (!notifiedTwoMin && remainingSec <= alertThreshold && remainingSec > 0) {
+                        notifiedTwoMin = true;
+                        const msg = `Halo, ${currentUser.name}, waktu tersisa 2 menit persiapan checkout.`;
+                        showToast(msg, 'info');
+                        speakAI(msg);
+                    }
+                    lucide.createIcons();
+                } else {
+                    if (timerInterval) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                    }
+                    outBtn.disabled = false;
+                    outBtn.className = 'w-full bg-amber-500 hover:bg-amber-600 text-slate-900 py-3 rounded-xl font-bold text-sm cursor-pointer shadow-sm flex items-center justify-center gap-2';
+                    outBtn.innerHTML = `<i data-lucide="log-out" class="w-4 h-4"></i> CHECK-OUT SEKARANG`;
+                    badge.textContent = 'Siap Check-Out';
+                    badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+                    lucide.createIcons();
+                }
+            };
+
+            if (timerInterval) clearInterval(timerInterval);
+            tick();
+            if (timerData.endTime > Date.now()) {
+                timerInterval = setInterval(tick, 1000);
+            }
+        }
+
         function getScheduleStartDateTime(row) {
             const startPart = (row.sessionTime || '08.30').split('-')[0].trim().replace(/\s*WITA/i, '');
             const [hh, mm] = startPart.split('.').map(n => parseInt(n, 10) || 0);
@@ -1849,6 +2000,7 @@
             const info = document.getElementById('checkin-lock-info');
             if (!btn || !currentUser || currentUser.role !== 'petugas') return;
             if (timerInterval) return;
+            if (getActiveTimerForUser(currentUser.id)) return;
 
             const currentMKey = getCurrentMonthKey();
             const rows = (db.schedules[currentMKey] || []).filter(r => r.userId === currentUser.id).sort((a,b) => a.date.localeCompare(b.date));
@@ -1901,7 +2053,15 @@
                     <td class="p-3 font-bold">Sesi ${r.sessionNum}</td>
                     <td class="p-3 text-slate-600">${r.sessionTime}</td>
                 </tr>`).join('');
-            updateCheckInButtonLock();
+
+            // Pulihkan waktu berjalan jika petugas sudah check-in (setelah refresh atau login ulang)
+            const activeTimer = getActiveTimerForUser(currentUser.id);
+            if (activeTimer) {
+                runActiveTimerUI(activeTimer);
+            } else {
+                updateCheckInButtonLock();
+            }
+
             refreshPetugasLocation();
             renderPetugasHistory();
             renderPetugasRekapan();
@@ -2012,16 +2172,23 @@
 
         // ==================== TIMER CHECK-IN & CHECK-OUT TERKUNCI ====================
         function handleCheckIn() {
-            const remainingSecInit = 90 * 60;
-            const alertThreshold = 120;
-            let remainingSec = remainingSecInit;
+            const existingTimer = getActiveTimerForUser(currentUser.id);
+            if (existingTimer) {
+                runActiveTimerUI(existingTimer);
+                showToast('Sesi Check-In Anda masih berjalan.', 'info');
+                return;
+            }
+
+            const durationSec = 90 * 60;
+            const startTime = Date.now();
+            const endTime = startTime + durationSec * 1000;
             notifiedTwoMin = false;
 
             const todayIso = activeScheduleDate || new Date().toISOString().slice(0, 10);
             const loc = lastPetugasLocation;
             let locDetail = 'Lokasi GPS tidak terdeteksi.';
             if (loc) {
-                locDetail = `Lokasi: ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)} (${loc.distance}m dari ${loc.zoneName}) - ${loc.inside ? 'Di Dalam Zona' : 'DI LUAR ZONA BATAS'}`;
+                locDetail = `Lokasi: ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)} (${loc.distance}m dari ${loc.zoneName}) - ${loc.inside ? 'Di Dalam Zona' : 'DI LUAR BATAS Zona'}`;
                 if (!loc.inside) {
                     if (!db.violations) db.violations = {};
                     db.violations[`${todayIso}_${currentUser.id}`] = `Check-In di luar zona (${loc.distance}m dari ${loc.zoneName})`;
@@ -2031,53 +2198,31 @@
             db.attendance[`${todayIso}_${currentUser.id}`] = 'masuk';
             if (!db.sessionStatus) db.sessionStatus = {};
             db.sessionStatus[`${todayIso}_${currentUser.id}`] = 'berlangsung';
+
+            const timerData = {
+                userId: currentUser.id,
+                scheduleDate: todayIso,
+                startTime,
+                endTime
+            };
+            setActiveTimerForUser(currentUser.id, timerData);
+
             addLog(currentUser.name, currentUser.group, 'Check-In', `Memulai sesi jaga loket pelayanan. ${locDetail}`);
             showToast(loc && !loc.inside
-                ? 'Check-In tercatat DENGAN PELANGGARAN ZONA BATAS! Ditandai pada absen rekapan.'
+                ? 'Check-In tercatat DENGAN PELANGGARAN BATAS Zona! Ditandai pada absen rekapan.'
                 : 'Check-In berhasil! Sesi sedang berjalan.',
                 loc && !loc.inside ? 'error' : 'success');
 
-            document.getElementById('btn-checkin').disabled = true;
-            document.getElementById('btn-checkin').classList.add('opacity-50', 'cursor-not-allowed');
-            const outBtn = document.getElementById('btn-checkout');
-            outBtn.disabled = true;
-            outBtn.className = 'w-full bg-slate-200 text-slate-400 py-3 rounded-xl font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
-            outBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i> CHECK-OUT TERKUNCI`;
-            document.getElementById('session-status-badge').textContent = 'Sedang Bertugas';
-            document.getElementById('session-status-badge').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 animate-pulse-soft';
-            lucide.createIcons();
-
-            const format = s => `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-            document.getElementById('session-timer-display').textContent = format(remainingSec);
-
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                remainingSec--;
-                document.getElementById('session-timer-display').textContent = format(Math.max(0, remainingSec));
-                if (!notifiedTwoMin && remainingSec === alertThreshold) {
-                    notifiedTwoMin = true;
-                    const msg = `Halo, ${currentUser.name}, waktu tersisa 2 menit persiapan checkout.`;
-                    showToast(msg, 'info');
-                    speakAI(msg);
-                }
-                if (remainingSec <= 0) {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
-                    outBtn.disabled = false;
-                    outBtn.className = 'w-full bg-amber-500 hover:bg-amber-600 text-slate-900 py-3 rounded-xl font-bold text-sm cursor-pointer shadow-sm flex items-center justify-center gap-2';
-                    outBtn.innerHTML = `<i data-lucide="log-out" class="w-4 h-4"></i> CHECK-OUT SEKARANG`;
-                    document.getElementById('session-status-badge').textContent = 'Siap Check-Out';
-                    lucide.createIcons();
-                }
-            }, 1000);
+            runActiveTimerUI(timerData);
         }
 
         function handleCheckOut() {
-            const todayIso = activeScheduleDate || new Date().toISOString().slice(0, 10);
+            const activeTimer = getActiveTimerForUser(currentUser.id);
+            const todayIso = (activeTimer && activeTimer.scheduleDate) || activeScheduleDate || new Date().toISOString().slice(0, 10);
             const loc = lastPetugasLocation;
             let locDetail = 'Lokasi GPS tidak terdeteksi.';
             if (loc) {
-                locDetail = `Lokasi: ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)} (${loc.distance}m dari ${loc.zoneName}) - ${loc.inside ? 'Di Dalam Zona' : 'DI LUAR ZONA BATAS'}`;
+                locDetail = `Lokasi: ${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)} (${loc.distance}m dari ${loc.zoneName}) - ${loc.inside ? 'Di Dalam Zona' : 'DI LUAR BATAS ZONA'}`;
                 if (!loc.inside) {
                     if (!db.violations) db.violations = {};
                     db.violations[`${todayIso}_${currentUser.id}`] = `Check-Out di luar zona (${loc.distance}m dari ${loc.zoneName})`;
@@ -2085,10 +2230,17 @@
             }
             if (!db.sessionStatus) db.sessionStatus = {};
             db.sessionStatus[`${todayIso}_${currentUser.id}`] = 'selesai';
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            setActiveTimerForUser(currentUser.id, null);
+
             addLog(currentUser.name, currentUser.group, 'Check-Out', `Menyelesaikan sesi jaga loket pelayanan. ${locDetail}`);
             const msg = `Terima kasih, ${currentUser.name}. Check-out Anda telah berhasil dicatat. Selamat beristirahat dan semoga hari Anda menyenangkan.`;
             showToast(loc && !loc.inside
-                ? 'Check-Out tercatat DENGAN PELANGGARAN ZONA BATAS! Ditandai pada absen rekapan.'
+                ? 'Check-Out tercatat DENGAN PELANGGARAN BATAS ZONA! Ditandai pada absen rekapan.'
                 : 'Check-Out berhasil dicatat! Terima kasih atas pelayanannya.',
                 loc && !loc.inside ? 'error' : 'success');
             speakAI(msg);
